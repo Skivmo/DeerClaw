@@ -22,6 +22,10 @@ This file states the principles only. The operative, per-install rules live in `
    - **Principle:** Decompose complex problems into sub-tasks and route them to specialized sub-agents.
    - **Implementation:** Each sub-agent can be assigned a specific model role or toolset optimized for its particular sub-task, further enhancing efficiency and ensuring focused execution. The primary agent orchestrates these sub-agents.
 
+## Classification Caveat
+
+Sensitivity is classified before routing, and classification happens in the orchestrator. If the orchestrator is a cloud model, the data has already left the machine by the time it is classified. To close this gap, classify sensitivity at the runtime level (data tagging) or with a cheap local pre-filter before the orchestrator sees the content. Until then, treat all operator data as visible to the orchestrator's provider.
+
 ## Routing Rules Example (Abstracted)
 
 Below is an abstract example of how routing rules might be structured. Concrete implementations map logical roles to actual models in `config/model-map.yaml`.
@@ -31,6 +35,8 @@ IF task_type == "sensitive_data_processing":
     ROUTE_TO_ROLE = "local_private"
 IF task_type == "web_search" AND data_sensitivity == "low":
     ROUTE_TO_ROLE = "cloud_fast"
+IF task_type == "deep_research" AND data_sensitivity == "low":
+    ROUTE_TO_ROLE = "research"
 IF task_type == "complex_reasoning" OR task_requires_external_action_approval:
     ROUTE_TO_ROLE = "orchestrator"
 IF task_type == "memory_summarization" AND data_sensitivity == "low_to_medium":
