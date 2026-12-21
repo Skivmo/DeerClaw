@@ -1,0 +1,20 @@
+# Sensitive configuration and credentials
+TOOLS.md
+MEMORY.md
+USER.md
+SECURITY.local.md
+.env
+*.env
+
+# Daily memory logs and runtime state
+# (routing-rules.md stays committed: it is part of the harness)
+memory/*
+!memory/routing-rules.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+__pycache__/
+node_modules/

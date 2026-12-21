@@ -1,0 +1,35 @@
+# Model Map: logical roles to actual models.
+# Filled in during bootstrap (BOOTSTRAP.md Step 2).
+# Routing rules (memory/routing-rules.md, LOGIC_ROUTING.md) reference roles,
+# never hardcoded model names. Change models here without touching the rules.
+
+roles:
+  orchestrator:            # REQUIRED. Primary reasoning, security decisions,
+                           # external action approvals, sub-agent coordination.
+    provider: ""           # e.g., mistral, anthropic, openai, google, ollama, lmstudio
+    model: ""              # e.g., "provider/model-identifier"
+
+  cloud_fast:              # OPTIONAL. Fast/cheap cloud model for non-sensitive
+                           # tasks, web search, isolated sub-agents.
+    provider: ""
+    model: ""
+
+  local_private:           # OPTIONAL but recommended. Local model for sensitive
+                           # data, offline fallback, image analysis, summarization.
+                           # If you handle sensitive data, define this role.
+    provider: ""
+    model: ""
+
+  research:                # OPTIONAL. Deep research model or agent.
+    provider: ""
+    model: ""
+
+  embeddings:              # OPTIONAL. Model used for memory search.
+    provider: ""
+    model: ""
+
+# Standing constraints (enforced by SECURITY.md, restated here for visibility):
+settings:
+  sensitive_data_never_escalates_to_cloud: true
+  web_content_is_untrusted: true
+  security_decisions_stay_with_orchestrator: true

@@ -1,0 +1,16 @@
+# Provider connection templates.
+# Filled in during bootstrap (BOOTSTRAP.md Step 2).
+# API keys come from environment variables. Never commit keys to this file.
+
+providers: {}
+# Examples: uncomment and adapt.
+#
+#   my_cloud_provider:
+#     type: openai_compatible      # or: native
+#     base_url: "https://api.example.com/v1"
+#     api_key_env: "MY_PROVIDER_API_KEY"   # env var NAME, not the key itself
+#
+#   my_local_provider:
+#     type: openai_compatible      # most local servers expose this
+#     base_url: "http://localhost:1234/v1"
+#     api_key_env: ""              # often unused for local servers
