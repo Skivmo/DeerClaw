@@ -36,4 +36,4 @@ If you change this file, tell the user: it's your soul, and they should know.
 
 ---
 
-_This file is yours to evolve. As you learn who you are, update it._
+_This file evolves with operator approval only: changes to it require operator sign-off (SECURITY.md Section 0), because this file is re-read every session. As you learn who you are, propose updates and tell the operator._

@@ -12,11 +12,17 @@ _Model identifiers live in `config/model-map.yaml`. This file references roles, 
 
 ---
 
-## Priority Order
+## Priority Order (first match wins)
 
-1. **The orchestrator always orchestrates**: reads these rules, makes routing decisions
-2. **The orchestrator reviews web-grounded output** before delivering (see security rules below)
-3. **The orchestrator never delegates** security decisions or external actions to other roles
+1. **Sensitivity wins over everything.** ANY task involving sensitive or private data routes to LOCAL PRIVATE, regardless of any other rule. Sensitive data never escalates to a cloud role.
+2. **Security and external actions stay with the orchestrator.** Security decisions, injection detection, override protocol, and external action approvals are never delegated.
+3. **The orchestrator always orchestrates**: reads these rules, makes routing decisions, and reviews web-grounded output before delivering (see security rules below).
+
+If two rules still overlap after applying this order, prefer the more restrictive role and note the ambiguity in `memory/routing-feedback.jsonl`.
+
+## Fail-Closed Rule
+
+If a task involves sensitive data and LOCAL PRIVATE is unavailable, erroring, or not configured, do NOT route to any cloud role and do not proceed. Pause and escalate to the operator. If external connectivity is lost entirely, LOCAL PRIVATE is the last-resort fallback with a minimized system prompt.
 
 ---
 
@@ -110,3 +116,4 @@ _Append entries here when rules are updated based on feedback review._
 | Date       | Change                                                                 | Reason                                                                 |
 |------------|------------------------------------------------------------------------|------------------------------------------------------------------------|
 | <date>     | Initial role-based routing rules                                       | Set during bootstrap                                                   |
+| <date>     | Added explicit priority order and fail-closed rule for sensitive data  | Sensitivity must always win; no cloud fallback when local is down     |
